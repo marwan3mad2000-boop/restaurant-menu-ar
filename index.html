@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مطعم الشرق — القائمة</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:#1c0f0a;color:#fde8d8;min-height:100vh}
+header{text-align:center;padding:50px 20px 30px;background:radial-gradient(ellipse at top,#3d1c0e,#1c0f0a)}
+header .logo{font-size:3rem;margin-bottom:10px}
+header h1{font-size:2rem;color:#fbbf24}
+header p{color:#d6a477;font-size:.9rem;margin-top:6px}
+.cats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:20px;position:sticky;top:0;background:#1c0f0a;z-index:5}
+.cats button{padding:10px 22px;border-radius:25px;border:1px solid #78350f;background:#292013;color:#fbbf24;cursor:pointer;font-size:.9rem;font-weight:700;font-family:inherit}
+.cats button.on{background:#fbbf24;color:#1c0f0a;border-color:#fbbf24}
+.menu{max-width:760px;margin:0 auto;padding:10px 20px 50px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 6px;border-bottom:1px dashed #5b3417}
+.item .info h3{font-size:1.05rem;color:#fde8d8}
+.item .info p{font-size:.8rem;color:#d6a477;margin-top:3px}
+.item .price{color:#fbbf24;font-weight:800;font-size:1.1rem;white-space:nowrap}
+.item .emoji{font-size:1.8rem}
+.item .right{display:flex;align-items:center;gap:14px}
+footer{text-align:center;padding:26px;color:#a0785a;font-size:.8rem;border-top:1px solid #3d1c0e}
+footer b{color:#fbbf24}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🍽️</div>
+<h1>مطعم الشرق</h1>
+<p>أصالة المذاق الشرقي منذ ١٩٩٥ · القاهرة</p>
+</header>
+<div class="cats" id="cats"></div>
+<div class="menu" id="menu"></div>
+<footer>القائمة متاحة يوميًا من <b>12 ظهرًا</b> حتى <b>12 منتصف الليل</b> · للحجز: تفضل بزيارتنا</footer>
+<script>
+const MENU={
+'المقبلات':[
+{n:'حمص بالطحينة',d:'حمص مهروس بالطحينة وزيت الزيتون البكر',p:45,i:'🧆'},
+{n:'فتة باذنجان',d:'باذنجان مقلي مع زبادي وخبز محمص',p:55,i:'🍆'},
+{n:'ورق عنب',d:'محشو بالأرز والأعشاب بزيت الزيتون',p:50,i:'🍃'},
+{n:'شوربة عدس',d:'شوربة العدس الأصفر على الطريقة المصرية',p:35,i:'🍲'}],
+'الأطباق الرئيسية':[
+{n:'كباب حلبي',d:'لحم ضأن مفروم مع البهارات الحلبية والفحم',p:180,i:'🍢'},
+{n:'مولوخية بالأرانب',d:'مولوخية ورق مع أرز أبيض وأرنب بلدي',p:160,i:'🥬'},
+{n:'حمام محشي',d:'حمام محشو بالفريك مع سلطة خضراء',p:220,i:'🕊️'},
+{n:'مشاوي مشكلة',d:'كباب وكفتة وريش ضأن مع أرز وشوربة',p:250,i:'🍖'},
+{n:'سمك بلطي مشوي',d:'بلطي نيلي مشوي مع صلطة وأرز صيادية',p:140,i:'🐟'}],
+'الحلويات':[
+{n:'كنافة بالمانجو',d:'كنافة ناعمة مع كريمة المانجو الطازجة',p:70,i:'🥭'},
+{n:'أم علي',d:'بالحليب الساخن والمكسرات والقشطة',p:55,i:'🥛'},
+{n:'بقلاوة',d:'عجين رقيق بالفستق والعسل',p:65,i:'🍯'}],
+'المشروبات':[
+{n:'شاي بالنعناع',d:'شاي أخضر بالنعناع الطازج',p:20,i:'🍵'},
+{n:'قهوة تركي',d:'على الفحم بالهيل أو بدون',p:25,i:'☕'},
+{n:'عصير قصب',d:'عصير قصب طبيعي طازج',p:30,i:'🥤'}]};
+let cat='المقبلات';
+document.getElementById('cats').innerHTML=Object.keys(MENU).map(c=>`<button class="${c===cat?'on':''}" onclick="setCat('${c}')">${c}</button>`).join('');
+function setCat(c){
+cat=c;
+document.querySelectorAll('.cats button').forEach(b=>b.classList.toggle('on',b.textContent===c));
+render();
+}
+function render(){
+document.getElementById('menu').innerHTML=MENU[cat].map(it=>
+`<div class="item"><div class="right"><span class="emoji">${it.i}</span><div class="info"><h3>${it.n}</h3><p>${it.d}</p></div></div><span class="price">${it.p} ج.م</span></div>`).join('');
+}
+render();
+</script>
+</body>
+</html>
